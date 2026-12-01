@@ -2,8 +2,8 @@
 return {
     bin = "luametry",
     entry = "entry.lua",
-    luam = "bc0140e9c7144164808b3f7d6085fe3dd2a18e8a",
-    with = {"lfs", "yaml"},
+    luam = "16a362f6ce8faebf0960827177bfa2eeb54b97ee",
+    with = {"lfs"},
     always_include = {"shapes", "slicer", "paths", "dkjson"},
     native = {
         {

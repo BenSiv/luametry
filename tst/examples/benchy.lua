@@ -42,8 +42,6 @@ const p = {
     -- Deck
     deck_length = 50,
     deck_width = 26,
-    deck_length = 50,
-    deck_width = 26,
     deck_height = 2, -- Was thickness
     deck_x = -2,
     deck_z = 8, -- Was height (Location)
@@ -53,8 +51,6 @@ const p = {
     cabin_height = 30,
     cabin_x = 2,
     cabin_z = 9,
-    cabin_front_width = 17,
-    cabin_back_width = 14,
     cabin_front_width = 17,
     cabin_back_width = 14,
     cabin_front_slope = 5, -- degrees forward tilt

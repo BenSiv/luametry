@@ -1,9 +1,18 @@
 -- cli.lua
 -- Command-line interface for Luametry
 
+data = require("data")
 lfs = require("lfs")
 
 cli = {}
+
+cli.SETTINGS_SCHEMA = {
+    fields = {
+        viewer = "string",
+        viewer_args = "string",
+    },
+    reject_secrets = true,
+}
 
 -- Default configuration
 default_viewer = os.getenv("LUAMETRY_VIEWER")
@@ -36,24 +45,33 @@ function cli.get_real_home()
     return h
 end
 
--- Load config file
-function cli.load_config()
-    paths = {
-        cli.get_real_home() .. "/.config/luametry/settings.lua",
-        ".luametry.conf"
-    }
-    for _, path in ipairs(paths) do
-        f = io.open(path, "r")
-        if f != nil then
-            io.close(f)
-            cfg = dofile(path)
-            if type(cfg) == "table" then
-                for k, v in pairs(cfg) do
-                    cli.config[k] = v
-                end
-            end
+-- Load user settings strictly as a pure data literal (`mode = "td"`) against a closed schema.
+function cli.load_config(custom_path)
+    settings_path = custom_path
+    if settings_path == nil then
+        home = cli.get_real_home()
+        if home == nil or home == "" then
+            return true, nil
         end
+        settings_path = home .. "/.config/luametry/settings.lua"
     end
+    cfg, err = data.load(settings_path, {optional = true, literal = true})
+    if err != nil then
+        io.write(io.stderr, "luametry: invalid config " .. tostring(err) .. "\n")
+        return false, err
+    end
+    if cfg == nil then
+        return true, nil
+    end
+    ok_v, verr = data.validate(cfg, cli.SETTINGS_SCHEMA, settings_path)
+    if not ok_v then
+        io.write(io.stderr, "luametry: invalid config " .. tostring(verr) .. "\n")
+        return false, verr
+    end
+    for k, v in pairs(cfg) do
+        cli.config[k] = v
+    end
+    return true, nil
 end
 cli.load_config()
 

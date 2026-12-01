@@ -16,6 +16,8 @@ done
 if [ -z "${LUAM_DIR:-}" ]; then
     if [ -d "../luam" ]; then
         LUAM_DIR="$(cd ../luam && pwd)"
+    elif [ -d "$HOME/projects/luam" ]; then
+        LUAM_DIR="$HOME/projects/luam"
     else
         LUAM_DIR="$HOME/Projects/luam"
     fi
@@ -26,6 +28,8 @@ if [ -z "${MANIFOLD_DIR:-}" ]; then
         MANIFOLD_DIR="$(cd ../external/manifold && pwd)"
     elif [ -d "$HOME/projects/external/manifold" ]; then
         MANIFOLD_DIR="$HOME/projects/external/manifold"
+    elif [ -d "/opt/teken-build/manifold" ]; then
+        MANIFOLD_DIR="/opt/teken-build/manifold"
     else
         MANIFOLD_DIR="$HOME/Projects/external/manifold"
     fi
