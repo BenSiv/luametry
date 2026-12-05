@@ -109,23 +109,21 @@ function slicer.segments_to_shape(segments, thickness)
             x_mid = (p1.x + p2.x) / 2
             y_mid = (p1.y + p2.y) / 2
             
-            c = cad.create("cube", {len, thickness, thickness, center=true})
-            c = cad.transform("rotate", c, {0, 0, angle})
-            c = cad.transform("translate", c, {x_mid, y_mid, p1.z})
+            c = cad.cube({size = {len, thickness, thickness}, center = true})
+            c = cad.rotate(c, {0, 0, angle})
+            c = cad.translate(c, {x_mid, y_mid, p1.z})
             table.insert(shapes, c)
         end
     end
     
     if #shapes == 0 then
-        return cad.create("cube", {0,0,0})
+        return cad.cube({size = {0, 0, 0}})
     end
     
-    -- Union all small segments
-    -- Optimization: Union in chunks to avoid stack overflow or O(N^2) issues in Manifold
     function union_chunk(list)
-        if #list == 0 then return cad.create("cube", {0,0,0}) end
+        if #list == 0 then return cad.cube({size = {0, 0, 0}}) end
         if #list == 1 then return list[1] end
-        return cad.boolean("union", list)
+        return cad.union(list)
     end
     
     chunk_size = 50
@@ -177,12 +175,12 @@ function slicer.project_mesh(mesh, axis, step)
         current_pos = current_pos + step
     end
     
-    if #projections == 0 then return cad.create("cube", {0,0,0}) end
+    if #projections == 0 then return cad.cube({size = {0, 0, 0}}) end
     
     -- Union all slices (flattened visually)
     final_shape = projections[1]
     if #projections > 1 then
-        final_shape = cad.boolean("union", projections)
+        final_shape = cad.union(projections)
     end
     
     return final_shape

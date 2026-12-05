@@ -37,15 +37,13 @@ function arch(params)
         fn = params.segments
     end
     
-    -- Create an arch shape
-    -- Outer arc
-    outer = cad.create("cylinder", {r=width/2, h=thickness, fn=fn, center=true})
-    
-    -- Inner arc (cutout)
-    inner_width = width - 2 * height -- simplistic param mapping, usually height is arch height
-    -- ... existing arch logic is minimal/placeholder in my previous knowledge, let's just append or replace if needed.
-    -- Actually, let's just append the thread function.
-    return csg.cube(1,1,1,1) -- Placeholder arch was likely empty?
+    outer = cad.cylinder({r = width / 2, h = thickness, fn = fn, center = true})
+    inner_width = width - 2 * height
+    if inner_width > 0 then
+        inner = cad.cylinder({r = inner_width / 2, h = thickness + 0.02, fn = fn, center = true})
+        return cad.difference(outer, inner)
+    end
+    return outer
 end
 
 function thread(params)
