@@ -1,6 +1,7 @@
 -- tst/unit/cli.lua
 -- Unit tests for CLI parsing and logic
 
+cli_lib = require("cli")
 cli = require("luametry_cli")
 
 function test_help_strings()
@@ -38,7 +39,9 @@ end
 function test_screenshot()
     print("Testing Screenshot command")
     -- This relies on f3d but we can check if it tries to run
-    res = cli.do_screenshot({"tst/examples/hex_bolt_simple.lua", "-o", "out/test_ss.png"})
+    cli_lib.main("luametry", function()
+        cli.do_screenshot({"tst/examples/hex_bolt_simple.lua", "-o", "out/test_ss.png"})
+    end, {}, {no_exit = true, silent = true})
     -- If f3d is missing it might return error, but we can verify the path parsing at least
     os.remove("out/test_ss.png")
 end

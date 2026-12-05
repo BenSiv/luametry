@@ -1,6 +1,7 @@
 -- cli.lua
 -- Command-line interface for Luametry
 
+const cli_lib = require("cli")
 const data = require("data")
 const lfs = require("lfs")
 
@@ -329,7 +330,7 @@ function cli.do_run(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry run"))
-            return "success"
+            return
         end
     end
     
@@ -351,15 +352,15 @@ function cli.do_run(cmd_args)
     end
     
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
+        io.write(io.stderr, "Error: No script specified\n")
         print(cli.get_help("luametry run"))
-        return "error"
+        cli_lib.exit(1)
     end
 
     script = cli.resolve_script_path(script)
 
     res = cli.safe_dofile(script)
-    if res == nil then return "error" end
+    if res == nil then cli_lib.exit(1) end
     
     -- If script returns a shape, export it
     if type(res) == "table" and res.type != nil then
@@ -373,7 +374,7 @@ function cli.do_run(cmd_args)
         cad_mod = require("cad")
         print("Exporting to " .. output_path)
         if cad_mod.export(res, output_path) == false then
-            return "error"
+            cli_lib.exit(1)
         end
         
         -- Automatic Manifest Export
@@ -383,8 +384,6 @@ function cli.do_run(cmd_args)
         
         print("Success.")
     end
-    
-    return "success"
 end
 
 -- Analyze model structure
@@ -393,24 +392,22 @@ function cli.do_analyze(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry analyze"))
-            return "success"
+            return
         end
     end
     
     script = cmd_args[1]
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
-        return "error"
+        cli_lib.fail("Error: No script specified")
     end
 
     script = cli.resolve_script_path(script)
     
     res = cli.safe_dofile(script)
-    if res == nil then return "error" end
+    if res == nil then cli_lib.exit(1) end
     
     if type(res) != "table" or res.type == nil then
-        io.write(io.stderr, "Error: Script did not return a valid shape." .. "\n")
-        return "error"
+        cli_lib.fail("Error: Script did not return a valid shape.")
     end
     
     print("\nLUAMETRY MODEL ANALYSIS")
@@ -488,7 +485,6 @@ function cli.do_analyze(cmd_args)
     
     dump_node(res, 0)
     print(string.rep("=", 40) .. "\n")
-    return "success"
 end
 
 -- Live preview
@@ -497,7 +493,7 @@ function cli.do_live(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry live"))
-            return "success"
+            return
         end
     end
     
@@ -519,9 +515,9 @@ function cli.do_live(cmd_args)
     end
     
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
+        io.write(io.stderr, "Error: No script specified\n")
         print(cli.get_help("luametry live"))
-        return "error"
+        cli_lib.exit(1)
     end
 
     script = cli.resolve_script_path(script)
@@ -599,7 +595,6 @@ function cli.do_live(cmd_args)
     
     print("Live mode stopped.")
     print("Live mode stopped.")
-    return "success"
 end
 
 -- Export command
@@ -608,7 +603,7 @@ function cli.do_export(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry export"))
-            return "success"
+            return
         end
     end
     
@@ -630,17 +625,17 @@ function cli.do_export(cmd_args)
     end
     
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
+        io.write(io.stderr, "Error: No script specified\n")
         print(cli.get_help("luametry export"))
-        return "error"
+        cli_lib.exit(1)
     end
 
     script = cli.resolve_script_path(script)
     
     if output_path == nil then
-        io.write(io.stderr, "Error: No output file specified (-o/--output)" .. "\n")
+        io.write(io.stderr, "Error: No output file specified (-o/--output)\n")
         print(cli.get_help("luametry export"))
-        return "error"
+        cli_lib.exit(1)
     end
     
     -- Execute script and get result
@@ -648,9 +643,9 @@ function cli.do_export(cmd_args)
     result = dofile(script)
     
     if result == nil then
-        io.write(io.stderr, "Error: Script did not return a shape." .. "\n")
+        io.write(io.stderr, "Error: Script did not return a shape.\n")
         print("Ensure your script ends with 'return my_shape'")
-        return "error"
+        cli_lib.exit(1)
     end
     
     cad_mod = require("cad")
@@ -664,10 +659,9 @@ function cli.do_export(cmd_args)
         cad_mod.export_manifest(result, manifest_path)
         
         print("Success.")
-        return "success"
     else
         print("Export failed.")
-        return "error"
+        cli_lib.exit(1)
     end
 end
 
@@ -677,7 +671,7 @@ function cli.do_install(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry install"))
-            return "success"
+            return
         end
     end
 
@@ -687,7 +681,7 @@ function cli.do_install(cmd_args)
     if lfs.attributes(source) == nil then
         io.write(io.stderr, "Error: Could not find binary at " .. source .. "\n")
         print("Ensure you are running this from the project root.")
-        return "error"
+        cli_lib.exit(1)
     end
 
     -- 1. Setup global config
@@ -724,10 +718,9 @@ function cli.do_install(cmd_args)
     
     if ret == 0 or ret == true then
         print("Successfully installed luametry.")
-        return "success"
     else
         print("Installation failed. Did you run with sudo?")
-        return "error"
+        cli_lib.exit(1)
     end
 end
 
@@ -737,8 +730,7 @@ function cli.do_update(cmd_args)
     
     -- Check for git
     if lfs.attributes(".git") == nil then
-        io.write(io.stderr, "Error: Not a git repository. Update command only works inside the source repo." .. "\n")
-        return "error"
+        cli_lib.fail("Error: Not a git repository. Update command only works inside the source repo.")
     end
     
     print("Pulling latest changes")
@@ -750,10 +742,9 @@ function cli.do_update(cmd_args)
     if ret == 0 or ret == true then
         print("\nUpdate complete. New binary at bin/luametry")
         print("Run 'sudo luametry install' to update your system-wide installation.")
-        return "success"
     else
         print("\nBuild failed during update.")
-        return "error"
+        cli_lib.exit(1)
     end
 end
 
@@ -763,7 +754,7 @@ function cli.do_screenshot(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry screenshot"))
-            return "success"
+            return
         end
     end
     
@@ -797,9 +788,9 @@ function cli.do_screenshot(cmd_args)
     end
     
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
+        io.write(io.stderr, "Error: No script specified\n")
         print(cli.get_help("luametry screenshot"))
-        return "error"
+        cli_lib.exit(1)
     end
 
     script = cli.resolve_script_path(script)
@@ -813,7 +804,7 @@ function cli.do_screenshot(cmd_args)
     end
     
     res = cli.safe_dofile(script)
-    if res == nil then return "error" end
+    if res == nil then cli_lib.exit(1) end
     
     if type(res) == "table" and res.type != nil then
         cad_mod = require("cad")
@@ -838,14 +829,11 @@ function cli.do_screenshot(cmd_args)
             if show then
                 os.execute("xdg-open " .. output_path .. " &")
             end
-            return "success"
         else
-            io.write(io.stderr, "Error: f3d rendering failed. Is f3d installed?" .. "\n")
-            return "error"
+            cli_lib.fail("Error: f3d rendering failed. Is f3d installed?")
         end
     else
-        io.write(io.stderr, "Error: Script did not return a shape." .. "\n")
-        return "error"
+        cli_lib.fail("Error: Script did not return a shape.")
     end
 end
 
@@ -855,14 +843,13 @@ function cli.do_reverse(cmd_args)
     for _, a in ipairs(cmd_args) do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry reverse"))
-            return "success"
+            return
         end
     end
     
     script = cmd_args[1]
     if script == nil then
-        io.write(io.stderr, "Error: No script specified" .. "\n")
-        return "error"
+        cli_lib.fail("Error: No script specified")
     end
 
     script = cli.resolve_script_path(script)
@@ -882,11 +869,10 @@ function cli.do_reverse(cmd_args)
         val = cli.safe_dofile(script)
     end
     
-    if val == nil then return "error" end
+    if val == nil then cli_lib.exit(1) end
     
     if type(val) != "table" or val.type == nil then
-        io.write(io.stderr, "Error: Script did not return a valid shape." .. "\n")
-        return "error"
+        cli_lib.fail("Error: Script did not return a valid shape.")
     end
     
     print("Analyzing geometry for primitives")
@@ -904,7 +890,6 @@ function cli.do_reverse(cmd_args)
         basename = "output"
     end
     print("Suggested recovery script: " .. basename .. "_re.lua")
-    return "success"
 end
 
 -- Main entry point
@@ -930,9 +915,9 @@ function cli.main(argv)
     if command == nil or command == "-h" or command == "--help" then
         print(cli.get_help("luametry"))
         if command == nil then
-            return 1
+            cli_lib.exit(1)
         end
-        return 0
+        return
     end
     
     -- Update arg[0] for subcommand help
@@ -948,16 +933,10 @@ function cli.main(argv)
     
     func = command_funcs[command]
     if func == nil then
-        io.write(io.stderr, "Error: '" .. command .. "' is not a valid command\n\n")
-        io.write(io.stderr, cli.get_help("luametry") .. "\n")
-        return 1
+        cli_lib.fail("Error: '" .. command .. "' is not a valid command\n\n" .. cli.get_help("luametry"))
     end
     
-    status = func(cmd_args)
-    if status != "success" and status != 0 then
-        return 1
-    end
-    return 0
+    func(cmd_args)
 end
 
 return cli
