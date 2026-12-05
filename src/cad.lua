@@ -1,16 +1,16 @@
-stl = require("stl")
-step = require("step")
-obj = require("obj")
-threemf = require("threemf")
-font = require("font")
+const stl = require("stl")
+const step = require("step")
+const obj = require("obj")
+const threemf = require("threemf")
+const font = require("font")
 script_path = string.match(debug.getinfo(1).source, "@(.*[\\/])")
 if script_path == nil then
     script_path = "./"
 end
 package.cpath = package.cpath .. ";" .. script_path .. "?.so"
-csg = require("csg.manifold")
+const csg = require("csg.manifold")
 
-cad = {}
+const cad = {}
 cad.file_cache = {}
 
 function get_source_line(source, line_num)

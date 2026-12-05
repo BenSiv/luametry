@@ -1,10 +1,10 @@
 -- cli.lua
 -- Command-line interface for Luametry
 
-data = require("data")
-lfs = require("lfs")
+const data = require("data")
+const lfs = require("lfs")
 
-cli = {}
+const cli = {}
 
 cli.SETTINGS_SCHEMA = {
     fields = {
@@ -351,7 +351,7 @@ function cli.do_run(cmd_args)
     end
     
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         print(cli.get_help("luametry run"))
         return "error"
     end
@@ -399,7 +399,7 @@ function cli.do_analyze(cmd_args)
     
     script = cmd_args[1]
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         return "error"
     end
 
@@ -409,7 +409,7 @@ function cli.do_analyze(cmd_args)
     if res == nil then return "error" end
     
     if type(res) != "table" or res.type == nil then
-        print("Error: Script did not return a valid shape.")
+        io.write(io.stderr, "Error: Script did not return a valid shape." .. "\n")
         return "error"
     end
     
@@ -519,7 +519,7 @@ function cli.do_live(cmd_args)
     end
     
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         print(cli.get_help("luametry live"))
         return "error"
     end
@@ -630,7 +630,7 @@ function cli.do_export(cmd_args)
     end
     
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         print(cli.get_help("luametry export"))
         return "error"
     end
@@ -638,7 +638,7 @@ function cli.do_export(cmd_args)
     script = cli.resolve_script_path(script)
     
     if output_path == nil then
-        print("Error: No output file specified (-o/--output)")
+        io.write(io.stderr, "Error: No output file specified (-o/--output)" .. "\n")
         print(cli.get_help("luametry export"))
         return "error"
     end
@@ -648,7 +648,7 @@ function cli.do_export(cmd_args)
     result = dofile(script)
     
     if result == nil then
-        print("Error: Script did not return a shape.")
+        io.write(io.stderr, "Error: Script did not return a shape." .. "\n")
         print("Ensure your script ends with 'return my_shape'")
         return "error"
     end
@@ -685,7 +685,7 @@ function cli.do_install(cmd_args)
     -- Ensure you are in the project root
     source = "bin/luametry"
     if lfs.attributes(source) == nil then
-        print("Error: Could not find binary at " .. source)
+        io.write(io.stderr, "Error: Could not find binary at " .. source .. "\n")
         print("Ensure you are running this from the project root.")
         return "error"
     end
@@ -737,7 +737,7 @@ function cli.do_update(cmd_args)
     
     -- Check for git
     if lfs.attributes(".git") == nil then
-        print("Error: Not a git repository. Update command only works inside the source repo.")
+        io.write(io.stderr, "Error: Not a git repository. Update command only works inside the source repo." .. "\n")
         return "error"
     end
     
@@ -797,7 +797,7 @@ function cli.do_screenshot(cmd_args)
     end
     
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         print(cli.get_help("luametry screenshot"))
         return "error"
     end
@@ -840,11 +840,11 @@ function cli.do_screenshot(cmd_args)
             end
             return "success"
         else
-            print("Error: f3d rendering failed. Is f3d installed?")
+            io.write(io.stderr, "Error: f3d rendering failed. Is f3d installed?" .. "\n")
             return "error"
         end
     else
-        print("Error: Script did not return a shape.")
+        io.write(io.stderr, "Error: Script did not return a shape." .. "\n")
         return "error"
     end
 end
@@ -861,7 +861,7 @@ function cli.do_reverse(cmd_args)
     
     script = cmd_args[1]
     if script == nil then
-        print("Error: No script specified")
+        io.write(io.stderr, "Error: No script specified" .. "\n")
         return "error"
     end
 
@@ -885,7 +885,7 @@ function cli.do_reverse(cmd_args)
     if val == nil then return "error" end
     
     if type(val) != "table" or val.type == nil then
-        print("Error: Script did not return a valid shape.")
+        io.write(io.stderr, "Error: Script did not return a valid shape." .. "\n")
         return "error"
     end
     
@@ -908,7 +908,11 @@ function cli.do_reverse(cmd_args)
 end
 
 -- Main entry point
-function cli.main()
+function cli.main(argv)
+    args = argv
+    if args == nil then
+        args = arg
+    end
     command_funcs = {
         ["run"] = cli.do_run,
         ["live"] = cli.do_live,
@@ -920,34 +924,40 @@ function cli.main()
         ["reverse"] = cli.do_reverse
     }
     
-    command = arg[1]
+    command = args[1]
     
     -- Check for help flags at top level
     if command == nil or command == "-h" or command == "--help" then
         print(cli.get_help("luametry"))
-        return
+        if command == nil then
+            return 1
+        end
+        return 0
     end
     
     -- Update arg[0] for subcommand help
-    arg[0] = "luametry " .. command
+    if _G.arg != nil then
+        _G.arg[0] = "luametry " .. command
+    end
     
     -- Collect remaining arguments
     cmd_args = {}
-    for i = 2, #arg do
-        table.insert(cmd_args, arg[i])
+    for i = 2, #args do
+        table.insert(cmd_args, args[i])
     end
     
     func = command_funcs[command]
     if func == nil then
-        print("'" .. command .. "' is not a valid command\n")
-        print(cli.get_help("luametry"))
-        return
+        io.write(io.stderr, "Error: '" .. command .. "' is not a valid command\n\n")
+        io.write(io.stderr, cli.get_help("luametry") .. "\n")
+        return 1
     end
     
     status = func(cmd_args)
-    if status != "success" then
-        os.exit(1)
+    if status != "success" and status != 0 then
+        return 1
     end
+    return 0
 end
 
 return cli
