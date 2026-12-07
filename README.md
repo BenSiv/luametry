@@ -95,6 +95,14 @@ Run the full test suite to ensure stability:
 ./bld/build.sh --test
 ```
 
+## Out of Scope & Stack Composition (`L3`)
+
+See [luam/doc/stack.md](../luam/doc/stack.md) for the full `L0`–`L4` stack boundary charter.
+
+- **Interactive GUI mesh sculpting or 2D constraint-sketch editors** -> `luametry` evaluates deterministic parametric Luam CSG scripts and delegates interactive viewport inspection to external viewers (`f3d` via `luametry live`).
+- **3D printer G-code slicing or toolpath generation** -> export manifold `.3mf` / `.stl` / `.step` artifacts and pipe them to external slicers (e.g., via [taskkit](../taskkit/doc/design.md) DAG tasks).
+- **2D interactive multi-surface UI layout** -> compose [layout](../layout/README.md).
+
 ## License
 
 MIT License. See [LICENSE](LICENSE).
