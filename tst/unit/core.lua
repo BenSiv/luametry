@@ -90,8 +90,18 @@ function test_mesh_and_stl()
     cad.export(mesh_node, "out/temp_unit.obj")
     obj_node = cad.create.from_obj("out/temp_unit.obj")
     obj_alias = cad.from_obj("out/temp_unit.obj")
-    -- 3MF Export
-    cad.export(mesh_node, "out/temp_unit.3mf")
+    -- 3MF Export (verified via lib/zip)
+    ok_3mf = cad.export(mesh_node, "out/temp_unit.3mf")
+    if ok_3mf != true then error("3MF export returned false") end
+    f_3mf = io.open("out/temp_unit.3mf", "rb")
+    if f_3mf == nil then error("3MF file missing on disk") end
+    raw_3mf = io.read(f_3mf, "*all")
+    io.close(f_3mf)
+    arch_3mf, zerr_3mf = require("zip").read(raw_3mf)
+    if arch_3mf == nil then error("3MF zip invalid: " .. tostring(zerr_3mf)) end
+    if arch_3mf.files["3D/3dmodel.model"] == nil or arch_3mf.files["[Content_Types].xml"] == nil then
+        error("3MF missing required OPC entries")
+    end
 end
 
 function test_remaining_transforms()

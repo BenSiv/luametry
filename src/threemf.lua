@@ -1,7 +1,8 @@
--- src/threemf.lua
--- 3MF format encoder
+-- 3MF (3D Manufacturing Format) OPC/ZIP package encoder.
 
-threemf = {}
+const zip = require("zip")
+
+const threemf = {}
 
 function threemf.encode_model_xml(mesh)
     lines = {
@@ -11,22 +12,20 @@ function threemf.encode_model_xml(mesh)
         "  <resources>",
         "    <object id=\"1\" type=\"model\">",
         "      <mesh>",
-        "        <vertices>"
+        "        <vertices>",
     }
-    
-    -- Vertices (0-indexed in 3MF)
+
     for _, v in ipairs(mesh.verts) do
         table.insert(lines, string.format("          <vertex x=\"%.6f\" y=\"%.6f\" z=\"%.6f\" />", v[1], v[2], v[3]))
     end
-    
+
     table.insert(lines, "        </vertices>")
     table.insert(lines, "        <triangles>")
-    
-    -- Triangles (0-indexed in 3MF, our mesh is 1-indexed)
+
     for _, f in ipairs(mesh.faces) do
-        table.insert(lines, string.format("          <triangle v1=\"%d\" v2=\"%d\" v3=\"%d\" />", f[1]-1, f[2]-1, f[3]-1))
+        table.insert(lines, string.format("          <triangle v1=\"%d\" v2=\"%d\" v3=\"%d\" />", f[1] - 1, f[2] - 1, f[3] - 1))
     end
-    
+
     table.insert(lines, "        </triangles>")
     table.insert(lines, "      </mesh>")
     table.insert(lines, "    </object>")
@@ -35,7 +34,7 @@ function threemf.encode_model_xml(mesh)
     table.insert(lines, "    <item objectid=\"1\" />")
     table.insert(lines, "  </build>")
     table.insert(lines, "</model>")
-    
+
     return table.concat(lines, "\n")
 end
 
@@ -55,45 +54,24 @@ function threemf.encode_rels()
 end
 
 function threemf.export(mesh, filename)
-    -- Create temporary structure
-    tmp_id = os.time()
-    tmp_dir = "/tmp/luam_3mf_" .. tmp_id
-    os.execute("mkdir -p " .. tmp_dir .. "/3D")
-    os.execute("mkdir -p " .. tmp_dir .. "/_rels")
-    
-    -- Write files
-    f1 = io.open(tmp_dir .. "/3D/3dmodel.model", "w")
-    if f1 != nil then
-        io.write(f1, threemf.encode_model_xml(mesh))
-        io.close(f1)
+    archive_bytes, zerr = zip.write({
+        {name = "[Content_Types].xml", data = threemf.encode_content_types()},
+        {name = "_rels/.rels", data = threemf.encode_rels()},
+        {name = "3D/3dmodel.model", data = threemf.encode_model_xml(mesh)},
+    })
+    if archive_bytes == nil then
+        return false, zerr
     end
-    
-    f2 = io.open(tmp_dir .. "/_rels/.rels", "w")
-    if f2 != nil then
-        io.write(f2, threemf.encode_rels())
-        io.close(f2)
+    out_file, ferr = io.open(filename, "wb")
+    if out_file == nil then
+        return false, ferr
     end
-    
-    f3 = io.open(tmp_dir .. "/[Content_Types].xml", "w")
-    if f3 != nil then
-        io.write(f3, threemf.encode_content_types())
-        io.close(f3)
+    ok_w, werr = io.write(out_file, archive_bytes)
+    io.close(out_file)
+    if ok_w == nil then
+        return false, werr
     end
-    
-    -- Zip it
-    cwd = os.getenv("PWD")
-    full_path = filename
-    if string.match(filename, "^/") == nil then
-        full_path = cwd .. "/" .. filename
-    end
-    
-    cmd = "cd " .. tmp_dir .. " && zip -r " .. full_path .. " . > /dev/null"
-    res = os.execute(cmd)
-    
-    -- Cleanup
-    os.execute("rm -rf " .. tmp_dir)
-    
-    return res == 0 or res == true
+    return true, nil
 end
 
 return threemf
