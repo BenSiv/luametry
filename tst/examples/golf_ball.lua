@@ -3,10 +3,10 @@ cad = require("cad")
 
 print("Modeling Parametric Golf Ball")
 
-const ball_radius = 10
+ball_radius = 10
 golf_ball = cad.create.sphere({r=ball_radius})
-const num_dimples = 100
-const phi = (math.sqrt(5) - 1) / 2  -- golden ratio conjugate
+num_dimples = 100
+phi = (math.sqrt(5) - 1) / 2  -- golden ratio conjugate
 
 -- Calculate dimple radius to cover surface (heuristic based on N=300, r=0.6)
 -- coverage proportional to N * r^2 = constant

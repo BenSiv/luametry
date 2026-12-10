@@ -1,6 +1,6 @@
 -- reparameterize.lua
-const csg = require("csg.manifold")
-const re = {}
+csg = require("csg.manifold")
+re = {}
 
 -- Trick for luam: use parameters as locals
 function re.get_bounding_box(mesh_bb, min_x_bb, min_y_bb, min_z_bb, max_x_bb, max_y_bb, max_z_bb)

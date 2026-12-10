@@ -1,7 +1,7 @@
 
 package.path = "src/?.lua;" .. package.path
-const cad = require("cad")
-const stl = require("stl")
+cad = require("cad")
+stl = require("stl")
 
 function verify()
     print("Generating test shapes")

@@ -1,9 +1,9 @@
 -- Regression tests for `shapes.arch`, `slicer.segments_to_shape`, and `slicer.project_mesh`
 -- verifying both scene-graph construction and Manifold CSG volume evaluation.
 
-const cad = require("cad")
-const shapes = require("shapes")
-const slicer = require("slicer")
+cad = require("cad")
+shapes = require("shapes")
+slicer = require("slicer")
 
 arch_solid = shapes.arch({width = 12, height = 3, thickness = 2, fn = 32})
 assert(type(arch_solid) == "table" and arch_solid.type == "op" and arch_solid.op == "difference",

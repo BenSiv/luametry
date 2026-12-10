@@ -1,8 +1,8 @@
 -- 3MF (3D Manufacturing Format) OPC/ZIP package encoder.
 
-const zip = require("zip")
+zip = require("zip")
 
-const threemf = {}
+threemf = {}
 
 function threemf.encode_model_xml(mesh)
     lines = {

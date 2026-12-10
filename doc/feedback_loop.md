@@ -11,7 +11,7 @@ Every shape and operation in Luametry now automatically captures its location in
 Luametry automatically labels components based on the variable they are assigned to. This means you get descriptive manifests without any extra effort!
 
 ```lua
-const cad = require("cad")
+cad = require("cad")
 stern = cad.cube(10) -- Automatically labeled "stern"
 ```
 

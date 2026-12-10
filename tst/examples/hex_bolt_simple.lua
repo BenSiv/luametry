@@ -1,6 +1,6 @@
 -- Luam supports 'const' for immutable variables
-const cad = require("cad")
-const shapes = require("shapes")
+cad = require("cad")
+shapes = require("shapes")
 
 -- 1. Create Head
 head = cad.create.cylinder({

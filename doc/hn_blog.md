@@ -25,9 +25,9 @@ Here is a complete example of creating a threaded hex bolt. This demonstrates th
 ![Rendered Bolt](images/bolt_render.png)
 
 ```lua
--- Luam supports 'const' for immutable variables
-const cad = require("cad")
-const shapes = require("shapes")
+-- Luam chunk-level bindings are read-only inside functions
+cad = require("cad")
+shapes = require("shapes")
 
 -- 1. Create Head
 head = cad.create.cylinder({

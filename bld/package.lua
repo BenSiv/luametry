@@ -2,7 +2,7 @@
 return {
     bin = "luametry",
     entry = "entry.lua",
-    luam = "0700b2e97416f652acdeb6a451f4ac205a5d30eb",
+    luam = "686abdcfb1bfc506f42ceaccfb8c6b020dd0c2df",
     strict = true,
     with = {"lfs", "zip"},
     always_include = {"shapes", "slicer", "paths", "dkjson"},

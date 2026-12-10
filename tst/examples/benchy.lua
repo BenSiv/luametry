@@ -1,6 +1,6 @@
 package.path = package.path .. ";./src/?.lua"
 cad = require("cad")
-const shapes = require("shapes")
+shapes = require("shapes")
 
 function default_val(val, def)
     if val == nil then return def end
@@ -25,7 +25,7 @@ end
 -- 2. PARAMETERS
 -- ============================================================================
 
-const p = {
+p = {
     -- Overall dimensions
     overall_length = 60,
     overall_width = 31,
@@ -377,7 +377,7 @@ function make_cargo_box(p)
     -- Outer Box (Rounded)
     -- We can use shapes.rounded_cube or just a simple cube/cylinder combo?
     -- shapes.rounded_cube isn't defined in this snippet, let's look at imports. 
-    -- `const shapes = require("shapes")`. So it exists.
+    -- `shapes = require("shapes")`. So it exists.
     -- Let's assume shapes.rounded_cube(size_vec, radius, fn) returning centered or base?
     -- Standard library usually center.
     -- Let's implement manually with Hull of 4 cylinders if needed, but simple cube is safer for now if we don't know shapes API.

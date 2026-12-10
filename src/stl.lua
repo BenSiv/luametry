@@ -1,5 +1,5 @@
 
-const stl = {}
+stl = {}
 
 function create_solid(name)
     solid = {
