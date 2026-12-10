@@ -1,11 +1,11 @@
 -- cli.lua
 -- Command-line interface for Luametry
 
-const cli_lib = require("cli")
-const data = require("data")
-const lfs = require("lfs")
+cli_lib = require("cli")
+data = require("data")
+lfs = require("lfs")
 
-const cli = {}
+cli = {}
 
 cli.SETTINGS_SCHEMA = {
     fields = {

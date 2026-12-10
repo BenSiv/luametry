@@ -1,6 +1,6 @@
-const cad = require("cad")
+cad = require("cad")
 
-const shapes = {}
+shapes = {}
 
 -- Create an arch (cube + cylinder top)
 function arch(params)

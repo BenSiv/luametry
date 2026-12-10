@@ -1,6 +1,6 @@
 package.path = "src/?.lua;" .. package.path
 
-const stl = require("stl")
+stl = require("stl")
 
 function test_basic_solid()
 

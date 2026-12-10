@@ -1,8 +1,8 @@
 -- slicer.lua
 -- Utilities for slicing meshes and analyzing 2D cross-sections
 
-const cad = require("cad")
-const slicer = {}
+cad = require("cad")
+slicer = {}
 
 -- Slice a triangle with a Z plane
 function slice_triangle(v1, v2, v3, z)
