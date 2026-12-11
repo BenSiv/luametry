@@ -16,8 +16,9 @@ function discover_and_wrap_api(tbl, prefix, seen)
     if seen == nil then
         seen = {}
     end
-    if seen[tbl] != nil then return end
-    seen[tbl] = true
+    tid = table.id(tbl)
+    if seen[tid] != nil then return end
+    seen[tid] = true
     
     for k, v in pairs(tbl) do
         if type(v) == "function" then
