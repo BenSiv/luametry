@@ -4,6 +4,7 @@
 cli_lib = require("cli")
 data = require("data")
 lfs = require("lfs")
+paths = require("paths")
 
 cli = {}
 
@@ -268,7 +269,7 @@ function cli.watch_loop(script, on_change)
     last_mtimes = cli.get_mtimes(last_files)
     
     while true do
-        os.execute("sleep 1")
+        os.sleep(1000)
         
         current_files = cli.get_watch_files(script)
         current_mtimes = cli.get_mtimes(current_files)
@@ -550,7 +551,7 @@ function cli.do_live(cmd_args)
     os.execute(viewer_cmd)
     
     -- Give viewer time to start
-    os.execute("sleep 0.5")
+    os.sleep(500)
     
     function viewer_running()
         ret = os.execute("pgrep -x " .. viewer .. " > /dev/null 2>&1")
@@ -562,7 +563,7 @@ function cli.do_live(cmd_args)
     last_mtimes = cli.get_mtimes(last_files)
     
     while viewer_running() do
-        os.execute("sleep 1")
+        os.sleep(1000)
         
         current_files = cli.get_watch_files(script)
         current_mtimes = cli.get_mtimes(current_files)
@@ -691,7 +692,7 @@ function cli.do_install(cmd_args)
         settings_file = config_dir .. "/settings.lua"
         
         -- Create directory
-        os.execute("mkdir -p " .. config_dir)
+        paths.ensure_dir(config_dir)
         
         -- Create default settings if missing
         if lfs.attributes(settings_file) == nil then
