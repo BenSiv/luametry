@@ -45,11 +45,11 @@ function encode_solid(solid)
     vertex_position = nil
 
     table.insert(encoded_tbl, "solid " .. solid.name)
-    for fct in solid.facets do
+    for fct in solid.facets
         facet_orientation = {"\tfacet", "normal", fct.orientation.x, fct.orientation.y, fct.orientation.z}
         table.insert(encoded_tbl, table.concat(facet_orientation, " "))
         table.insert(encoded_tbl, "\t\touter loop")
-        for vtx in fct.vertices do
+        for vtx in fct.vertices
             vertex_position = {"\t\t\tvertex", vtx.x, vtx.y, vtx.z}
             table.insert(encoded_tbl, table.concat(vertex_position, " "))
         end
@@ -76,7 +76,7 @@ function load_ascii(filename)
     current_facet = nil
     current_verts = {}
     
-    for line in io.lines(filename) do
+    for line in io.lines(filename)
         -- Trim whitespace
         line = string.match(line, "^%s*(.-)%s*$")
         

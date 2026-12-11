@@ -27,7 +27,7 @@ function test_watch_discovery()
     found_core = false
     found_script = false
     
-    for f in files do
+    for f in files
         if string.find(f, "src/cad.lua") != nil then found_core = true end
         if string.find(f, "tst/examples/hex_bolt.lua") != nil then found_script = true end
     end

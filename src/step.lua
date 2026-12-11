@@ -44,7 +44,7 @@ function step.encode_mesh(mesh, name)
     step_vertex_ids = {} -- map vert_index -> vertex_point_id
     step_cartesian_point_ids = {} -- map vert_index -> cartesian_point_id
     
-    for i, v in mesh.verts do
+    for i, v in mesh.verts
         cp_id = step_new_id()
         step_push_entity(cp_id, string.format("CARTESIAN_POINT('',%s)", step.fmt_point(v[1], v[2], v[3])))
         step_cartesian_point_ids[i] = cp_id
@@ -96,7 +96,7 @@ function step.encode_mesh(mesh, name)
 
     step_face_ids = {}
     
-    for face in mesh.faces do
+    for face in mesh.faces
         -- Face is v1, v2, v3
         v1, v2, v3 = face[1], face[2], face[3]
         
@@ -170,7 +170,7 @@ function step.encode_mesh(mesh, name)
     shell_id = step_new_id()
     face_str_tbl = {}
     current_line = ""
-    for fid in step_face_ids do 
+    for fid in step_face_ids
         item = "#"..fid
         if #current_line + #item > 70 then
              table.insert(face_str_tbl, current_line)

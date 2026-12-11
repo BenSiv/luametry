@@ -10,12 +10,12 @@ function obj.encode_mesh(mesh)
     }
     
     -- Vertices
-    for v in mesh.verts do
+    for v in mesh.verts
         table.insert(lines, string.format("v %.6f %.6f %.6f", v[1], v[2], v[3]))
     end
     
     -- Faces (OBJ is 1-indexed, same as our internal mesh)
-    for f in mesh.faces do
+    for f in mesh.faces
         table.insert(lines, string.format("f %d %d %d", f[1], f[2], f[3]))
     end
     
@@ -25,7 +25,7 @@ end
 function obj.decode(content)
     mesh = { verts = {}, faces = {} }
     
-    for line in string.gmatch(content, "[^\n]+") do
+    for line in string.gmatch(content, "[^\n]+")
         -- Trim whitespace
         line = string.match(line, "^%s*(.-)%s*$")
         

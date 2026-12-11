@@ -230,7 +230,7 @@ params = {
 }
 
 print("Generating Wood Screw with params:")
-for k, v in params do print("  " .. k .. ": " .. v) end
+for k, v in params; print("  " .. k .. ": " .. v) end
 
 screw = create_wood_screw(params)
 return screw
