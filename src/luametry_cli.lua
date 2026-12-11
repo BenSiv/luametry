@@ -269,7 +269,7 @@ function cli.watch_loop(script, on_change)
     last_mtimes = cli.get_mtimes(last_files)
     
     while true do
-        os.sleep(1000)
+        os.sleep(1)
         
         current_files = cli.get_watch_files(script)
         current_mtimes = cli.get_mtimes(current_files)
@@ -551,7 +551,7 @@ function cli.do_live(cmd_args)
     os.execute(viewer_cmd)
     
     -- Give viewer time to start
-    os.sleep(500)
+    os.sleep(0.5)
     
     function viewer_running()
         ret = os.execute("pgrep -x " .. viewer .. " > /dev/null 2>&1")
@@ -563,7 +563,7 @@ function cli.do_live(cmd_args)
     last_mtimes = cli.get_mtimes(last_files)
     
     while viewer_running() do
-        os.sleep(1000)
+        os.sleep(1)
         
         current_files = cli.get_watch_files(script)
         current_mtimes = cli.get_mtimes(current_files)
