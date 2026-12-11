@@ -921,11 +921,6 @@ function cli.main(argv)
         return
     end
     
-    -- Update arg[0] for subcommand help
-    if _G.arg != nil then
-        _G.arg[0] = "luametry " .. command
-    end
-    
     -- Collect remaining arguments
     cmd_args = {}
     for i = 2, #args do

@@ -617,7 +617,7 @@ function serialize_json(obj)
     if type(obj) == "number" then return tostring(obj) end
     if type(obj) == "boolean" then return tostring(obj) end
     if type(obj) == "table" then
-        is_array = #obj > 0
+        is_array = obj[1] != nil
         parts = {}
         if is_array then
             for _, v in ipairs(obj) do table.insert(parts, serialize_json(v)) end
