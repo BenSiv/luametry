@@ -15,9 +15,9 @@ end
 
 function test_config_loading()
     print("Testing Config Loading")
-    -- We can't easily mock HOME without side effects, but we can verify cli.config exists
-    if cli.config == nil then error("Config table missing") end
-    if cli.config.viewer == nil then error("Default viewer missing") end
+    cfg = cli.get_config()
+    if cfg == nil then error("Config table missing") end
+    if cfg.viewer == nil then error("Default viewer missing") end
 end
 
 function test_watch_discovery()

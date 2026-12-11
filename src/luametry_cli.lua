@@ -21,10 +21,20 @@ default_viewer = os.getenv("LUAMETRY_VIEWER")
 if default_viewer == nil then
     default_viewer = "f3d"
 end
-cli.config = {
+config_state = {
     viewer = default_viewer,
     viewer_args = "--up +Z --grid --grid-absolute --resolution 1200,800"
 }
+
+function cli.get_config()
+    return config_state
+end
+
+function cli.set_config(overrides)
+    for k, v in overrides
+        config_state[k] = v
+    end
+end
 
 -- Helper to get the real home directory (handles sudo)
 function cli.get_real_home()
@@ -71,7 +81,7 @@ function cli.load_config(custom_path)
         return false, verr
     end
     for k, v in cfg
-        cli.config[k] = v
+        config_state[k] = v
     end
     return true, nil
 end
@@ -499,7 +509,7 @@ function cli.do_live(cmd_args)
     end
     
     -- Parse optional viewer flag
-    viewer = cli.config.viewer
+    viewer = config_state.viewer
     script = nil
     i = 1
     while i <= #cmd_args
@@ -546,7 +556,7 @@ function cli.do_live(cmd_args)
     build_and_export()
     
     -- Launch viewer in background
-    viewer_cmd = viewer .. " " .. cli.config.viewer_args .. " " .. output_file .. " &"
+    viewer_cmd = viewer .. " " .. config_state.viewer_args .. " " .. output_file .. " &"
     print("Tip: Press R in f3d to reload after changes.")
     os.execute(viewer_cmd)
     
@@ -815,7 +825,7 @@ function cli.do_screenshot(cmd_args)
         cad_mod.export(res, tmp_stl)
         
         print("Rendering screenshot to " .. output_path)
-        f3d_args = cli.config.viewer_args
+        f3d_args = config_state.viewer_args
         if f3d_args == nil then
             f3d_args = "--up +Z"
         end

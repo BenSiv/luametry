@@ -11,7 +11,7 @@ package.cpath = package.cpath .. ";" .. script_path .. "?.so"
 csg = require("csg.manifold")
 
 cad = {}
-cad.file_cache = {}
+file_cache = {}
 
 function get_source_line(source, line_num)
     if source == nil or line_num == nil or line_num < 1 then return nil end
@@ -21,7 +21,7 @@ function get_source_line(source, line_num)
         source = string.sub(source, 2)
     end
     
-    if cad.file_cache[source] == nil then
+    if file_cache[source] == nil then
         f = io.open(source, "r")
         if f == nil then 
             return nil 
@@ -31,10 +31,10 @@ function get_source_line(source, line_num)
             table.insert(lines, line)
         end
         io.close(f)
-        cad.file_cache[source] = lines
+        file_cache[source] = lines
     end
     
-    return cad.file_cache[source][line_num]
+    return file_cache[source][line_num]
 end
 
 function infer_name(line)

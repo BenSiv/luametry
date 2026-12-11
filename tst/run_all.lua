@@ -17,30 +17,30 @@ function discover_and_wrap_api(tbl, prefix, seen)
         seen = {}
     end
     tid = table.id(tbl)
-    if seen[tid] != nil then return end
-    seen[tid] = true
-    
+    if seen[tid] != nil then return seen[tid] end
+    wrapped = {}
+    seen[tid] = wrapped
+
     for k, v in tbl
         if type(v) == "function" then
             full_name = prefix .. "." .. k
             api_coverage[full_name] = 0
-            
-            -- Wrap the function
             original_func = v
-            tbl[k] = function(...)
+            wrapped[k] = function(...)
                 api_coverage[full_name] = api_coverage[full_name] + 1
                 return original_func(...)
             end
         elseif type(v) == "table" and k != "package" and k != "_G" and k != "results" then
-            -- Avoid recursion into system tables or already discovered ones
-            discover_and_wrap_api(v, prefix .. "." .. k, seen)
+            wrapped[k] = discover_and_wrap_api(v, prefix .. "." .. k, seen)
+        else
+            wrapped[k] = v
         end
     end
+    return wrapped
 end
 
 -- Initialize API Tracking
-cad = require("cad")
-discover_and_wrap_api(cad, "cad")
+cad = table.freeze(discover_and_wrap_api(require("cad"), "cad"))
 
 -- Ensure cad is in package.loaded so tests use the wrapped version
 package.loaded["cad"] = cad
