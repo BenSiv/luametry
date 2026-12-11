@@ -84,7 +84,7 @@ function font.create_text(text_str, params)
     letters = {}
     cursor_x = 0
     
-    for i = 1, #text_str do
+    for i in 1:#text_str do
         char = string.upper(string.sub(text_str, i, i))
         glyph = font.glyphs[" "]
         if font.glyphs[char] != nil then
@@ -93,8 +93,8 @@ function font.create_text(text_str, params)
         
         pieces = {}
         
-        for _, stroke in ipairs(glyph) do
-            for j = 1, #stroke - 1 do
+        for stroke in glyph do
+            for j in 1:#stroke - 1 do
                 p1 = stroke[j]
                 p2 = stroke[j+1]
                 
@@ -119,7 +119,7 @@ function font.create_text(text_str, params)
             end
             
             if params.rounded == true then
-                 for j = 1, #stroke do
+                 for j in 1:#stroke do
                     p = stroke[j]
                     dot = cad.create.cylinder({r=t*scale/2, h=z, fn=16, center=true})
                     dot = cad.modify.translate(dot, {cursor_x + p[1]*scale, p[2]*scale, 0})

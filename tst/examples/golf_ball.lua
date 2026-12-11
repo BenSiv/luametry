@@ -18,7 +18,7 @@ dimples = {}
 
 -- Generate initial points using Fibonacci Lattice
 points = {}
-for i = 1, num_dimples do
+for i in 1:num_dimples do
     z = (2 * i - 1) / num_dimples - 1
     radius_at_z = math.sqrt(1 - z*z)
     theta = 2 * math.pi * i * phi
@@ -37,13 +37,13 @@ limit_dist_sq = (ball_radius * 4)^2 -- Check neighbors within reasonable distanc
 
 print("Relaxing points (" .. iterations .. " iterations)")
 
-for iter = 1, iterations do
+for iter in 1:iterations do
     forces = {}
-    for i = 1, num_dimples do forces[i] = {x=0, y=0, z=0} end
+    for i in 1:num_dimples do forces[i] = {x=0, y=0, z=0} end
     
-    for i = 1, num_dimples do
+    for i in 1:num_dimples do
         p1 = points[i]
-        for j = i + 1, num_dimples do
+        for j in i + 1:num_dimples do
             p2 = points[j]
             dx = p1.x - p2.x
             dy = p1.y - p2.y
@@ -69,7 +69,7 @@ for iter = 1, iterations do
     end
     
     -- Apply forces and project back to sphere
-    for i = 1, num_dimples do
+    for i in 1:num_dimples do
         p = points[i]
         f = forces[i]
         
@@ -86,7 +86,7 @@ for iter = 1, iterations do
 end
 
 -- Create dimples at relaxed positions
-for _, p in ipairs(points) do
+for p in points do
     dimple = cad.create.sphere({r=dimple_radius, fn=16})
     dimple = cad.modify.translate(dimple, {p.x, p.y, p.z})
     table.insert(dimples, dimple)

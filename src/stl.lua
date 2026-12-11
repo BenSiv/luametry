@@ -45,11 +45,11 @@ function encode_solid(solid)
     vertex_position = nil
 
     table.insert(encoded_tbl, "solid " .. solid.name)
-    for _, fct in pairs(solid.facets) do
+    for fct in solid.facets do
         facet_orientation = {"\tfacet", "normal", fct.orientation.x, fct.orientation.y, fct.orientation.z}
         table.insert(encoded_tbl, table.concat(facet_orientation, " "))
         table.insert(encoded_tbl, "\t\touter loop")
-        for _, vtx in pairs(fct.vertices) do
+        for vtx in fct.vertices do
             vertex_position = {"\t\t\tvertex", vtx.x, vtx.y, vtx.z}
             table.insert(encoded_tbl, table.concat(vertex_position, " "))
         end

@@ -93,7 +93,7 @@ function create_screwdriver(params)
     half_diag = cutter_size / 1.4142 -- For pivot adjustment
     
     tip_cutters = {}
-    for i=0,3 do
+    for i in 0:3 do
         -- Base Cube
         cut = cad.create.cube( {size={cutter_size, cutter_size, tip_len*3}, center=true})
         
