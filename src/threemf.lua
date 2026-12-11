@@ -15,14 +15,14 @@ function threemf.encode_model_xml(mesh)
         "        <vertices>",
     }
 
-    for v in mesh.verts do
+    for v in mesh.verts
         table.insert(lines, string.format("          <vertex x=\"%.6f\" y=\"%.6f\" z=\"%.6f\" />", v[1], v[2], v[3]))
     end
 
     table.insert(lines, "        </vertices>")
     table.insert(lines, "        <triangles>")
 
-    for f in mesh.faces do
+    for f in mesh.faces
         table.insert(lines, string.format("          <triangle v1=\"%d\" v2=\"%d\" v3=\"%d\" />", f[1] - 1, f[2] - 1, f[3] - 1))
     end
 

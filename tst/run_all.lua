@@ -20,7 +20,7 @@ function discover_and_wrap_api(tbl, prefix, seen)
     if seen[tid] != nil then return end
     seen[tid] = true
     
-    for k, v in tbl do
+    for k, v in tbl
         if type(v) == "function" then
             full_name = prefix .. "." .. k
             api_coverage[full_name] = 0
@@ -49,7 +49,7 @@ function get_test_files(dir, file_list)
     if file_list == nil then
         file_list = {}
     end
-    for entry in lfs.dir(dir) do
+    for entry in lfs.dir(dir)
         if entry != "." and entry != ".." then
             path = dir .. "/" .. entry
             attr = lfs.attributes(path)
@@ -126,7 +126,7 @@ all_tests = get_test_files(test_root)
 print("\n--- Luametry Test Suite ---")
 print("Found " .. #all_tests .. " tests.\n")
 
-for test_path in all_tests do
+for test_path in all_tests
     run_test(test_path)
 end
 
@@ -142,13 +142,13 @@ uncovered = {}
 
 -- Sort keys for stable report
 feature_names = {}
-for name, _ in api_coverage do 
+for name, _ in api_coverage
     table.insert(feature_names, name) 
     total_features = total_features + 1
 end
 table.sort(feature_names)
 
-for name in feature_names do
+for name in feature_names
     if api_coverage[name] > 0 then
         covered_count = covered_count + 1
     else
@@ -164,14 +164,14 @@ print(string.format("\n--- Feature Coverage: %.1f%% (%d/%d) ---", coverage_pct, 
 
 if #uncovered > 0 then
     print("\nUncovered Features:")
-    for name in uncovered do
+    for name in uncovered
         print(" [ ] " .. name)
     end
 end
 
 if #results.failed > 0 then
     print("\n--- Failures ---")
-    for f in results.failed do
+    for f in results.failed
         print("\nFILE: " .. f.path)
         print("ERROR: " .. tostring(f.message))
         print("TRACEBACK:")

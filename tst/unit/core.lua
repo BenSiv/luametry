@@ -8,7 +8,7 @@ function test_revolve()
     print("Testing Revolve")
     pts = {}
     r = 2
-    for i in 0:16 do
+    for i in 0:16
         a = math.rad(i * 360 / 16)
         table.insert(pts, { 10 + math.cos(a) * r, math.sin(a) * r })
     end
