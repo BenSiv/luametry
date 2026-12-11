@@ -70,7 +70,7 @@ function cli.load_config(custom_path)
         io.write(io.stderr, "luametry: invalid config " .. tostring(verr) .. "\n")
         return false, verr
     end
-    for k, v in pairs(cfg) do
+    for k, v in cfg do
         cli.config[k] = v
     end
     return true, nil
@@ -252,7 +252,7 @@ end
 
 function cli.get_mtimes(paths)
     mtimes = {}
-    for _, path in ipairs(paths) do
+    for path in paths do
         attr = lfs.attributes(path)
         if attr != nil then
             mtimes[path] = attr.modification
@@ -277,7 +277,7 @@ function cli.watch_loop(script, on_change)
         changed = false
         
         -- Check for changes in mtimes or new/deleted files
-        for path, mtime in pairs(current_mtimes) do
+        for path, mtime in current_mtimes do
             if last_mtimes[path] != mtime then
                 if last_mtimes[path] != nil then
                     print("Changed: " .. path)
@@ -291,7 +291,7 @@ function cli.watch_loop(script, on_change)
         
         -- Check for deleted files
         if changed == false then
-            for path, _ in pairs(last_mtimes) do
+            for path, _ in last_mtimes do
                 if current_mtimes[path] == nil then
                     print("File removed: " .. path)
                     changed = true
@@ -328,7 +328,7 @@ end
 -- Run a script
 function cli.do_run(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry run"))
             return
@@ -390,7 +390,7 @@ end
 -- Analyze model structure
 function cli.do_analyze(cmd_args)
      -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry analyze"))
             return
@@ -419,12 +419,12 @@ function cli.do_analyze(cmd_args)
         if type(p) != "table" then return " (" .. tostring(p) .. ")" end
         
         parts = {}
-        for k, v in pairs(p) do
+        for k, v in p do
             if type(v) != "function" then
                 v_str = ""
                 if type(v) == "table" then
                     i_parts = {}
-                    for ik, iv in pairs(v) do
+                    for ik, iv in v do
                         if #i_parts > 10 then break end
                         if type(ik) == "number" then
                             table.insert(i_parts, tostring(iv))
@@ -478,7 +478,7 @@ function cli.do_analyze(cmd_args)
             dump_node(node.child, indent + 1)
         end
         if node.children != nil then
-            for _, child in ipairs(node.children) do
+            for child in node.children do
                 dump_node(child, indent + 1)
             end
         end
@@ -491,7 +491,7 @@ end
 -- Live preview
 function cli.do_live(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry live"))
             return
@@ -569,7 +569,7 @@ function cli.do_live(cmd_args)
         current_mtimes = cli.get_mtimes(current_files)
         
         changed = false
-        for path, mtime in pairs(current_mtimes) do
+        for path, mtime in current_mtimes do
             if last_mtimes[path] != mtime then
                 print("Changed: " .. path .. " - Rebuilding")
                 build_and_export()
@@ -579,7 +579,7 @@ function cli.do_live(cmd_args)
         end
         
         if changed == false then
-             for path, _ in pairs(last_mtimes) do
+             for path, _ in last_mtimes do
                 if current_mtimes[path] == nil then
                     print("File removed - Rebuilding")
                     build_and_export()
@@ -601,7 +601,7 @@ end
 -- Export command
 function cli.do_export(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry export"))
             return
@@ -669,7 +669,7 @@ end
 -- Install command
 function cli.do_install(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry install"))
             return
@@ -752,7 +752,7 @@ end
 -- Screenshot command
 function cli.do_screenshot(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry screenshot"))
             return
@@ -841,7 +841,7 @@ end
 -- Reverse CAD command
 function cli.do_reverse(cmd_args)
     -- Check for help flags first
-    for _, a in ipairs(cmd_args) do
+    for a in cmd_args do
         if a == "-h" or a == "--help" then
             print(cli.get_help("luametry reverse"))
             return
@@ -923,7 +923,7 @@ function cli.main(argv)
     
     -- Collect remaining arguments
     cmd_args = {}
-    for i = 2, #args do
+    for i in 2:#args do
         table.insert(cmd_args, args[i])
     end
     

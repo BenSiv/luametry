@@ -7,7 +7,7 @@ function re.get_bounding_box(mesh_bb, min_x_bb, min_y_bb, min_z_bb, max_x_bb, ma
     if mesh_bb == nil or mesh_bb.verts == nil or #mesh_bb.verts == 0 then return nil end
     min_x_bb = math.huge min_y_bb = math.huge min_z_bb = math.huge
     max_x_bb = -math.huge max_y_bb = -math.huge max_z_bb = -math.huge
-    for _, v_bb_it in ipairs(mesh_bb.verts) do
+    for v_bb_it in mesh_bb.verts do
         min_x_bb = math.min(min_x_bb, v_bb_it[1]) min_y_bb = math.min(min_y_bb, v_bb_it[2]) min_z_bb = math.min(min_z_bb, v_bb_it[3])
         max_x_bb = math.max(max_x_bb, v_bb_it[1]) max_y_bb = math.max(max_y_bb, v_bb_it[2]) max_z_bb = math.max(max_z_bb, v_bb_it[3])
     end
@@ -56,7 +56,7 @@ function re.analyze_primitive(man_p, depth_p, tolerance_p, mesh_d_p, vol_p, bbox
         {bbox_p.size[1], bbox_p.size[3], bbox_p.size[2], 0, 1, 0}, -- Y
         {bbox_p.size[2], bbox_p.size[3], bbox_p.size[1], 1, 0, 0}  -- X
     }
-    for _, d_it_p in ipairs(h_dims_p) do
+    for d_it_p in h_dims_p do
         if d_it_p[3] > 0 and d_it_p[1] > 0 and d_it_p[2] > 0 then
             if d_it_p[6] == 1 then
                 area1_p = csg.slice(man_p, bbox_p.min[3] + 0.01)
@@ -87,9 +87,9 @@ function re.detect_patterns(parts_pt, flat_parts_pt, groups_pt, new_parts_pt, fo
     if #parts_pt < 2 then return parts_pt end
     -- Flatten unions
     flat_parts_pt = {}
-    for _, p_fl_it in ipairs(parts_pt) do
+    for p_fl_it in parts_pt do
         if p_fl_it.type == "union" then
-            for _, sub_p in ipairs(p_fl_it.parts) do table.insert(flat_parts_pt, sub_p) end
+            for sub_p in p_fl_it.parts do table.insert(flat_parts_pt, sub_p) end
         else
             table.insert(flat_parts_pt, p_fl_it)
         end
@@ -97,9 +97,9 @@ function re.detect_patterns(parts_pt, flat_parts_pt, groups_pt, new_parts_pt, fo
     if #flat_parts_pt < 3 then return flat_parts_pt end
     
     groups_pt = {}
-    for _, p_it_pt in ipairs(flat_parts_pt) do
+    for p_it_pt in flat_parts_pt do
         found_g_pt = false
-        for _, g_it_pt in ipairs(groups_pt) do
+        for g_it_pt in groups_pt do
             ref_pt = g_it_pt[1] match_pt = false
             if ref_pt.type == p_it_pt.type then
                 match_pt = true
@@ -118,11 +118,11 @@ function re.detect_patterns(parts_pt, flat_parts_pt, groups_pt, new_parts_pt, fo
         if found_g_pt == false then table.insert(groups_pt, {p_it_pt}) end
     end
     new_parts_pt = {}
-    for _, g_loop_it in ipairs(groups_pt) do
+    for g_loop_it in groups_pt do
         used_p_pt = false
         if #g_loop_it >= 3 then
             cx_pt = 0 cy_pt = 0 cz_pt = 0
-            for _, p_l_it in ipairs(g_loop_it) do
+            for p_l_it in g_loop_it do
                 if p_l_it.translate != nil then
                     p_l_pos = p_l_it.translate
                 else
@@ -139,7 +139,7 @@ function re.detect_patterns(parts_pt, flat_parts_pt, groups_pt, new_parts_pt, fo
             d_p_pt = math.sqrt((p1_pos_pt[1]-cx_pt)^2 + (p1_pos_pt[2]-cy_pt)^2)
             if d_p_pt > 0.5 then
                 is_rot_pt = true angles_pt = {}
-                for _, p_chk_it in ipairs(g_loop_it) do
+                for p_chk_it in g_loop_it do
                     if p_chk_it.translate != nil then
                         chk_p_pos = p_chk_it.translate
                     else
@@ -159,7 +159,7 @@ function re.detect_patterns(parts_pt, flat_parts_pt, groups_pt, new_parts_pt, fo
                 end
             end
         end
-        if used_p_pt == false then for _, p_ins_it in ipairs(g_loop_it) do table.insert(new_parts_pt, p_ins_it) end end
+        if used_p_pt == false then for p_ins_it in g_loop_it do table.insert(new_parts_pt, p_ins_it) end end
     end
     return new_parts_pt
 end
@@ -186,7 +186,7 @@ function re.render_analysis(analysis_ra, r1_ra, r2_ra, c_p_ra, r_l_ra, r_it_ra_v
         return csg.translate(c_p_ra, analysis_ra.translate[1], analysis_ra.translate[2], analysis_ra.translate[3])
     elseif analysis_ra.type == "union" then
         r_l_ra = {}
-        for _, p_ra_it in ipairs(analysis_ra.parts) do
+        for p_ra_it in analysis_ra.parts do
             r_it_ra_val = re.render_analysis(p_ra_it)
             if r_it_ra_val != nil then table.insert(r_l_ra, r_it_ra_val) end
         end
@@ -198,7 +198,7 @@ function re.render_analysis(analysis_ra, r1_ra, r2_ra, c_p_ra, r_l_ra, r_it_ra_v
         return b_p_ra
     elseif analysis_ra.type == "pattern" then
         r_p_l_ra = {}
-        for idx_ra_it=0, analysis_ra.count-1 do
+        for idx_ra_it in 0:analysis_ra.count-1 do
             it_ra_obj = re.render_analysis(analysis_ra.base)
             if it_ra_obj != nil then
                 it_ra_obj = csg.translate(it_ra_obj, analysis_ra.radius, 0, 0)
@@ -228,7 +228,7 @@ function re.analyze(node_a, cad_init, man_a_obj, best_a_obj, best_s_val, md_a_va
     end
     man_a_obj = cad.render(node_a)
     best_a_obj = nil best_s_val = -1
-    for eff_a_it=1, 3 do
+    for eff_a_it in 1:3 do
         md_a_val = 5 + eff_a_it * 2 tl_a_val = 0.05 + eff_a_it * 0.05
         cur_a_obj = re.analyze_recursive(man_a_obj, 0, md_a_val, tl_a_val)
         rec_a_obj = re.render_analysis(cur_a_obj)
@@ -244,7 +244,7 @@ function re.analyze_recursive(man_rec, d_rec, m_d_rec, tol_rec, parts_rec, res_l
     parts_rec = csg.decompose(man_rec)
     if #parts_rec > 1 then
         res_list_rec = {}
-        for _, p_rec_it in ipairs(parts_rec) do
+        for p_rec_it in parts_rec do
             ar_rec = re.analyze_recursive(p_rec_it, d_rec + 1, m_d_rec, tol_rec)
             if ar_rec != nil then table.insert(res_list_rec, ar_rec) end
         end
@@ -297,13 +297,13 @@ function re.analyze_recursive(man_rec, d_rec, m_d_rec, tol_rec, parts_rec, res_l
         elseif bb_rec.size[2] > 1.5 * math.max(bb_rec.size[1], bb_rec.size[3]) then l_r_rec = 2 end
         ax_list_r = {l_r_rec}
         if l_r_rec == 3 then table.insert(ax_list_r, 1) table.insert(ax_list_r, 2) end
-        for _, ax_v_rec in ipairs(ax_list_r) do
+        for ax_v_rec in ax_list_r do
             nnx = 0 nny = 0 nnz = 0
             if ax_v_rec == 1 then nnx = 1 elseif ax_v_rec == 2 then nny = 1 else nnz = 1 end
             b_s_rec = nil
             if ax_v_rec == 3 then
                 s_v_v = bb_rec.min[3] e_v_v = bb_rec.max[3] l_a_v = nil
-                for j_rec=1, 10 do
+                for j_rec in 1:10 do
                     p_v_rec = s_v_v + j_rec * (e_v_v - s_v_v) / 11
                     area_v_rec = csg.slice(man_rec, p_v_rec)
                     if l_a_v != nil and math.abs(area_v_rec - l_a_v) / (l_a_v + 0.001) > 0.3 then b_s_rec = p_v_rec break end
@@ -339,13 +339,13 @@ function re.format_node(an_fn, d_fn, parts_f_l, bc_fn)
         return "cad.translate(" .. inner_str_fn .. ", {" .. tostring(an_fn.translate[1]) .. ", " .. tostring(an_fn.translate[2]) .. ", " .. tostring(an_fn.translate[3]) .. "})"
     elseif an_fn.type == "union" then
         parts_f_l = {}
-        for _, p_fn_it in ipairs(an_fn.parts) do table.insert(parts_f_l, re.format_node(p_fn_it)) end
+        for p_fn_it in an_fn.parts do table.insert(parts_f_l, re.format_node(p_fn_it)) end
         return "cad.union({" .. table.concat(parts_f_l, ", ") .. "})"
     elseif an_fn.type == "difference" then
         return "cad.difference(" .. re.format_node(an_fn.base) .. ", " .. re.format_node(an_fn.subtract) .. ")"
     elseif an_fn.type == "pattern" then
         bc_fn = re.format_node(an_fn.base)
-        return "(function()\n        p_l_fn = {}\n        for i_lp=0," .. tostring(an_fn.count-1) .. " do\n            it_lp = cad.rotate(cad.translate(" .. bc_fn .. ", {" .. tostring(an_fn.radius) .. ", 0, 0}), {0, 0, " .. tostring(an_fn.start_angle) .. " + i_lp * " .. tostring(an_fn.step_angle) .. "})\n            table.insert(p_l_fn, it_lp)\n        end\n        return cad.translate(cad.union(p_l_fn), {" .. tostring(an_fn.center[1]) .. ", " .. tostring(an_fn.center[2]) .. ", " .. tostring(an_fn.center[3]) .. "})\n    end)()"
+        return "(function()\n        p_l_fn = {}\n        for i_lp in 0:" .. tostring(an_fn.count-1) .. " do\n            it_lp = cad.rotate(cad.translate(" .. bc_fn .. ", {" .. tostring(an_fn.radius) .. ", 0, 0}), {0, 0, " .. tostring(an_fn.start_angle) .. " + i_lp * " .. tostring(an_fn.step_angle) .. "})\n            table.insert(p_l_fn, it_lp)\n        end\n        return cad.translate(cad.union(p_l_fn), {" .. tostring(an_fn.center[1]) .. ", " .. tostring(an_fn.center[2]) .. ", " .. tostring(an_fn.center[3]) .. "})\n    end)()"
     elseif an_fn.type == "mesh" then
         return "-- Complex mesh (" .. tostring(an_fn.verts) .. " verts, " .. tostring(an_fn.faces) .. " faces)"
     end

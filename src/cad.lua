@@ -49,7 +49,7 @@ end
 
 function get_source_info()
     -- Look up the stack to find the first frame outside of cad.lua
-    for i = 2, 10 do
+    for i in 2:10 do
         info = debug.getinfo(i, "Sl")
         if info != nil then
             source = info.source
@@ -174,7 +174,7 @@ function cad.create.from_stl(filename)
         return next_idx - 1
     end
     
-    for _, facet in ipairs(solid.facets) do
+    for facet in solid.facets do
         v1 = get_vert_idx(facet.vertices[1])
         v2 = get_vert_idx(facet.vertices[2])
         v3 = get_vert_idx(facet.vertices[3])
@@ -363,7 +363,7 @@ function cad.combine.decompose(node)
     m = render_node(node)
     parts = csg.decompose(m) -- returns table of manifolds
     results = {}
-    for i, part in ipairs(parts) do
+    for i, part in parts do
         table.insert(results, make_manifold_node(part))
     end
     return results
@@ -510,27 +510,27 @@ function render_node(node)
         
         if op == "union" then
              rendered = {}
-             for _, c in ipairs(children) do table.insert(rendered, render_node(c)) end
+             for c in children do table.insert(rendered, render_node(c)) end
              return csg.union_batch(rendered)
              
         elseif op == "intersection" then
              res = render_node(children[1])
-             for i=2,#children do res = csg.intersection(res, render_node(children[i])) end
+             for i in 2:#children do res = csg.intersection(res, render_node(children[i])) end
              return res
              
         elseif op == "difference" then
              res = render_node(children[1])
-             for i=2,#children do res = csg.difference(res, render_node(children[i])) end
+             for i in 2:#children do res = csg.difference(res, render_node(children[i])) end
              return res
 
         elseif op == "minkowski" then
              res = render_node(children[1])
-             for i=2,#children do res = csg.minkowski(res, render_node(children[i])) end
+             for i in 2:#children do res = csg.minkowski(res, render_node(children[i])) end
              return res
 
         elseif op == "hull" then
              rendered = {}
-             for _, c in ipairs(children) do table.insert(rendered, render_node(c)) end
+             for c in children do table.insert(rendered, render_node(c)) end
              return csg.hull(rendered)
         end
         
@@ -564,7 +564,7 @@ function geometry_to_stl_solid(mesh)
     vertices = mesh.verts
     faces = mesh.faces
     
-    for i, face in ipairs(faces) do
+    for i, face in faces do
         v1 = vertices[face[1]]
         v2 = vertices[face[2]]
         v3 = vertices[face[3]]
@@ -620,10 +620,10 @@ function serialize_json(obj)
         is_array = obj[1] != nil
         parts = {}
         if is_array then
-            for _, v in ipairs(obj) do table.insert(parts, serialize_json(v)) end
+            for v in obj do table.insert(parts, serialize_json(v)) end
             return "[" .. table.concat(parts, ",") .. "]"
         else
-            for k, v in pairs(obj) do
+            for k, v in obj do
                 -- Filter out functions and large data like mesh verts
                 if type(v) != "function" and k != "verts" and k != "faces" and k != "manifold" then
                     table.insert(parts, string.format("%q:%s", k, serialize_json(v)))

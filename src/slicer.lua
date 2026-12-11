@@ -10,7 +10,7 @@ function slice_triangle(v1, v2, v3, z)
     above = {}
     below = {}
     
-    for i, v in ipairs(verts) do
+    for i, v in verts do
         if v.z >= z then
             table.insert(above, v)
         else
@@ -70,7 +70,7 @@ function slicer.slice_mesh(mesh, pos, axis)
         if axis == "x" then return {x=v.z, y=v.x, z=v.y} end
     end
     
-    for _, facet in ipairs(mesh.facets) do
+    for facet in mesh.facets do
         v1 = to_slice_space(facet.vertices[1])
         v2 = to_slice_space(facet.vertices[2])
         v3 = to_slice_space(facet.vertices[3])
@@ -96,7 +96,7 @@ function slicer.segments_to_shape(segments, thickness)
     end
     shapes = {}
     
-    for _, seg in ipairs(segments) do
+    for seg in segments do
         p1 = seg[1]
         p2 = seg[2]
         
@@ -130,7 +130,7 @@ function slicer.segments_to_shape(segments, thickness)
     chunks = {}
     current_chunk = {}
     
-    for _, s in ipairs(shapes) do
+    for s in shapes do
         table.insert(current_chunk, s)
         if #current_chunk >= chunk_size then
             table.insert(chunks, union_chunk(current_chunk))
@@ -154,8 +154,8 @@ function slicer.project_mesh(mesh, axis, step)
     min_val = 999999
     max_val = -999999
     
-    for _, f in ipairs(mesh.facets) do
-        for _, v in ipairs(f.vertices) do
+    for f in mesh.facets do
+        for v in f.vertices do
             val = v[axis]
             if val < min_val then min_val = val end
             if val > max_val then max_val = val end
@@ -195,8 +195,8 @@ function slicer.measure_bounds(segments)
     min_y = 999999
     max_y = -999999
     
-    for _, seg in ipairs(segments) do
-        for _, p in ipairs(seg) do
+    for seg in segments do
+        for p in seg do
             if p.x < min_x then min_x = p.x end
             if p.x > max_x then max_x = p.x end
             if p.y < min_y then min_y = p.y end
