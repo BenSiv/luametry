@@ -113,7 +113,7 @@ Required:
 <file>  Path to the Lua CAD script.
 
 Examples:
-luametry run tst/benchy.lua
+luametry run exm/benchy.lua
     """,
     ["luametry live"] = """
 Description:
@@ -124,8 +124,8 @@ Required:
 <file>  Path to the Lua CAD script.
 
 Examples:
-luametry live tst/benchy.lua
-luametry live tst/benchy.lua -v meshlab
+luametry live exm/benchy.lua
+luametry live exm/benchy.lua -v meshlab
     """,
     ["luametry analyze"] = """
 Description:
@@ -136,7 +136,7 @@ Required:
 <file>  Path to the Lua CAD script.
 
 Examples:
-luametry analyze tst/examples/hex_bolt_simple.lua
+luametry analyze exm/hex_bolt_simple.lua
     """,
     ["luametry reverse"] = """
 Description:
@@ -147,7 +147,7 @@ Required:
 <file>  Path to the Lua CAD script.
 
 Examples:
-luametry reverse tst/benchy.lua
+luametry reverse exm/benchy.lua
     """,
     ["luametry export"] = """
 Description:
@@ -158,8 +158,8 @@ Required:
 -o, --output   Path to the output file (STL or STEP).
 
 Examples:
-luametry export tst/benchy.lua -o out/result.stl
-luametry export tst/bolt.lua -o out/bolt.step
+luametry export exm/benchy.lua -o out/result.stl
+luametry export exm/hex_bolt.lua -o out/bolt.step
     """,
     ["luametry install"] = """
 Description:
@@ -191,8 +191,8 @@ Optional:
 --show              Open the image after rendering
 
 Examples:
-luametry screenshot tst/examples/hex_bolt.lua
-luametry screenshot tst/examples/hex_bolt.lua -o bolt.png --show
+luametry screenshot exm/hex_bolt.lua
+luametry screenshot exm/hex_bolt.lua -o bolt.png --show
     """
 }
 

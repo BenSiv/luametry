@@ -38,7 +38,7 @@ Whenever you run or export a script, Luametry automatically generates a `.manife
 A new `analyze` command is available to quickly inspect the structure of a model from the terminal.
 
 ```bash
-luametry analyze tst/examples/hex_bolt_simple.lua
+luametry analyze exm/hex_bolt_simple.lua
 ```
 
 ## How it helps AI Agents

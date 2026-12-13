@@ -122,6 +122,9 @@ lfs.mkdir("out")
 
 test_root = "tst"
 all_tests = get_test_files(test_root)
+if lfs.attributes("exm", "mode") == "directory" then
+    get_test_files("exm", all_tests)
+end
 
 print("\n--- Luametry Test Suite ---")
 print("Found " .. #all_tests .. " tests.\n")

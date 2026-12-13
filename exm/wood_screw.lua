@@ -70,7 +70,7 @@ function create_wood_screw(params)
     -- 2. Recess Cut (Screwdriver Tip)
     -- Load screwdriver generator safely
     package.loaded.import_mode = true
-    create_driver = dofile("tst/examples/screwdriver.lua")
+    create_driver = dofile("exm/screwdriver.lua")
     package.loaded.import_mode = nil
     
     -- Driver Dimensions (For Subtracting Recess)

@@ -22,14 +22,14 @@ end
 
 function test_watch_discovery()
     print("Testing Watch Discovery")
-    files = cli.get_watch_files("tst/examples/hex_bolt.lua")
+    files = cli.get_watch_files("exm/hex_bolt.lua")
     
     found_core = false
     found_script = false
     
     for f in files
         if string.find(f, "src/cad.lua") != nil then found_core = true end
-        if string.find(f, "tst/examples/hex_bolt.lua") != nil then found_script = true end
+        if string.find(f, "exm/hex_bolt.lua") != nil then found_script = true end
     end
     
     if found_core == false then error("Watch did not find cad.lua") end
@@ -40,7 +40,7 @@ function test_screenshot()
     print("Testing Screenshot command")
     -- This relies on f3d but we can check if it tries to run
     cli_lib.main("luametry", function()
-        cli.do_screenshot({"tst/examples/hex_bolt_simple.lua", "-o", "out/test_ss.png"})
+        cli.do_screenshot({"exm/hex_bolt_simple.lua", "-o", "out/test_ss.png"})
     end, {}, {no_exit = true, silent = true})
     -- If f3d is missing it might return error, but we can verify the path parsing at least
     os.remove("out/test_ss.png")

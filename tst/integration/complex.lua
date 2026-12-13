@@ -4,7 +4,7 @@ shapes = require("shapes") -- Assuming standard shapes might be needed or loaded
 -- cad.lua doesn't auto-load shapes.lua into global but `shapes` module exists.
 -- Let's check hex_bolt.lua to see how it works.
 package.loaded.import_mode = true
-create_bolt = dofile("tst/examples/hex_bolt.lua")
+create_bolt = dofile("exm/hex_bolt.lua")
 package.loaded.import_mode = nil
 
 bolt = create_bolt({

@@ -3,7 +3,7 @@
 ```mermaid
 graph TD
     subgraph User
-        Script["User Script (e.g. tst/benchy.lua)"]
+        Script["User Script (e.g. exm/benchy.lua)"]
         Live["Live Preview (live_edit.sh)"]
     end
 

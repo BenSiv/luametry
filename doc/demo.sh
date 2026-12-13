@@ -28,10 +28,10 @@ comment "# let's check the help command"
 pe "bin/luametry --help"
 
 comment "# Let's look at a simple example script: hex_bolt_simple.lua"
-pe "micro tst/examples/hex_bolt_simple.lua"
+pe "micro exm/hex_bolt_simple.lua"
 
 comment "# Now, let's run this script to generate the 3D model"
-pe "bin/luametry run tst/examples/hex_bolt_simple.lua"
+pe "bin/luametry run exm/hex_bolt_simple.lua"
 
 comment "# Verification: Check the output STL file"
 pe "ls -lh out/hex_bolt_simple.stl"
