@@ -81,4 +81,4 @@ cad.export(bolt, "bolt.stl")
 
 I'm actively looking for feedback on the API design and reliability. You can check out the repository, run the examples, and let me know what you think!
 
-https://github.com/BenSiv/luametry
+https://codeberg.org/BenSiv/luametry
