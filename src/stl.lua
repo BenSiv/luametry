@@ -46,11 +46,11 @@ function encode_solid(solid)
 
     table.insert(encoded_tbl, "solid " .. solid.name)
     for fct in solid.facets
-        facet_orientation = {"\tfacet", "normal", fct.orientation.x, fct.orientation.y, fct.orientation.z}
+        facet_orientation = {"\tfacet", "normal", tostring(fct.orientation.x), tostring(fct.orientation.y), tostring(fct.orientation.z)}
         table.insert(encoded_tbl, table.concat(facet_orientation, " "))
         table.insert(encoded_tbl, "\t\touter loop")
         for vtx in fct.vertices
-            vertex_position = {"\t\t\tvertex", vtx.x, vtx.y, vtx.z}
+            vertex_position = {"\t\t\tvertex", tostring(vtx.x), tostring(vtx.y), tostring(vtx.z)}
             table.insert(encoded_tbl, table.concat(vertex_position, " "))
         end
         table.insert(encoded_tbl, "\t\tendloop")
