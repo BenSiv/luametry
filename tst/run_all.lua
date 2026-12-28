@@ -127,16 +127,16 @@ if lfs.attributes("exm", "mode") == "directory" then
 end
 
 print("\n--- Luametry Test Suite ---")
-print("Found " .. #all_tests .. " tests.\n")
+print("Found " .. tostring(#all_tests) .. " tests.\n")
 
 for test_path in all_tests
     run_test(test_path)
 end
 
 print("\n--- Summary ---")
-print("Total:  " .. #all_tests)
-print("Passed: " .. #results.passed)
-print("Failed: " .. #results.failed)
+print("Total:  " .. tostring(#all_tests))
+print("Passed: " .. tostring(#results.passed))
+print("Failed: " .. tostring(#results.failed))
 
 -- Feature Coverage Report
 covered_count = 0

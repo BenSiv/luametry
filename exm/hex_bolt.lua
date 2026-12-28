@@ -108,7 +108,7 @@ params = {
 }
 
 print("Generating Hex Bolt with params:")
-for k, v in params; print("  " .. k .. ": " .. v) end
+for k, v in params; print("  " .. k .. ": " .. tostring(v)) end
 
 bolt = create_bolt(params)
 

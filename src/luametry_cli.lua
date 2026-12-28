@@ -466,7 +466,7 @@ function cli.do_analyze(cmd_args)
         end
         source = ""
         if node.source_info != nil then
-            source = " (" .. string.match(node.source_info.source, "([^/]+)$") .. ":" .. node.source_info.line .. ")"
+            source = " (" .. string.match(node.source_info.source, "([^/]+)$") .. ":" .. tostring(node.source_info.line) .. ")"
         end
         
         info = ""
@@ -821,7 +821,7 @@ function cli.do_screenshot(cmd_args)
         cad_mod = require("cad")
         
         -- We need an STL to screenshot
-        tmp_stl = "/tmp/luam_ss_" .. os.time() .. ".stl"
+        tmp_stl = "/tmp/luam_ss_" .. tostring(os.time()) .. ".stl"
         cad_mod.export(res, tmp_stl)
         
         print("Rendering screenshot to " .. output_path)

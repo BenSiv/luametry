@@ -171,7 +171,7 @@ function step.encode_mesh(mesh, name)
     face_str_tbl = {}
     current_line = ""
     for fid in step_face_ids
-        item = "#"..fid
+        item = "#"..tostring(fid)
         if #current_line + #item > 70 then
              table.insert(face_str_tbl, current_line)
              current_line = item
@@ -195,10 +195,10 @@ function step.encode_mesh(mesh, name)
 
     -- PRODUCT STRUCTURE WRAPPER
     app_proto_id = step_new_id()
-    step_push_entity(app_proto_id, "APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#"..app_proto_id..")")
+    step_push_entity(app_proto_id, "APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#"..tostring(app_proto_id)..")")
     
     prod_ctx_id = step_new_id()
-    step_push_entity(prod_ctx_id, "PRODUCT_CONTEXT('',#"..app_proto_id..",'mechanical')")
+    step_push_entity(prod_ctx_id, "PRODUCT_CONTEXT('',#"..tostring(app_proto_id)..",'mechanical')")
     
     prod_id = step_new_id()
     step_push_entity(prod_id, string.format("PRODUCT('%s','%s','',(#%d))", name, name, prod_ctx_id))

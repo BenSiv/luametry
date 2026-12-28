@@ -19,7 +19,7 @@ function test_revolve()
     vol = cad.query.volume(tor)
     print(string.format("Revolve Torus Volume: %.2f", vol))
     if math.abs(vol - 789.6) > 50 then 
-        error("Revolve volume check failed: " .. vol)
+        error("Revolve volume check failed: " .. tostring(vol))
     end
 end
 
@@ -81,7 +81,7 @@ function test_mesh_and_stl()
     }
     mesh_node = cad.from_mesh(verts, faces)
     vol = cad.query.volume(mesh_node)
-    if math.abs(vol - 1) > 0.01 then error("from_mesh volume failed: " .. vol) end
+    if math.abs(vol - 1) > 0.01 then error("from_mesh volume failed: " .. tostring(vol)) end
     
     cad.export(mesh_node, "out/temp_unit.stl")
     stl_node = cad.from_stl("out/temp_unit.stl")
@@ -147,7 +147,7 @@ function test_queries()
     print("Testing Query Area")
     c = cad.cube(10)
     area = cad.query.surface_area(c)
-    if math.abs(area - 600) > 0.01 then error("Surface area failed: " .. area) end
+    if math.abs(area - 600) > 0.01 then error("Surface area failed: " .. tostring(area)) end
 end
 
 function test_all_variants()

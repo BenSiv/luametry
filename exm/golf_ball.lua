@@ -35,7 +35,7 @@ iterations = 20
 repulsion_force = 0.5
 limit_dist_sq = (ball_radius * 4)^2 -- Check neighbors within reasonable distance
 
-print("Relaxing points (" .. iterations .. " iterations)")
+print("Relaxing points (" .. tostring(iterations) .. " iterations)")
 
 for iter in 1:iterations
     forces = {}

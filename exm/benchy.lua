@@ -340,7 +340,7 @@ end
 
 function make_chimney(p)
     if p.chimney_inner_diameter >= p.chimney_outer_diameter then
-        error("Chimney inner diameter (" .. p.chimney_inner_diameter .. ") must be smaller than outer diameter (" .. p.chimney_outer_diameter .. ")")
+        error("Chimney inner diameter (" .. tostring(p.chimney_inner_diameter) .. ") must be smaller than outer diameter (" .. tostring(p.chimney_outer_diameter) .. ")")
     end
     
     -- Shaft (Base Aligned)
